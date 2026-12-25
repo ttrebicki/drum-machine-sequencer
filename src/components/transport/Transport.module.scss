@@ -1,0 +1,66 @@
+.transport {
+  grid-area: transport;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.screen {
+  container-type: inline-size;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  min-height: var(--transport-row);
+  padding: 0.25rem min(0.75rem, 12px);
+  background: var(--screen);
+  color: var(--screen-ink);
+  border-radius: 0.625rem;
+}
+
+.display {
+  font-family: "Pixelify Sans Variable", ui-monospace, monospace;
+  font-size: 1rem;
+  line-height: 1.2;
+  user-select: none;
+}
+
+@supports (width: 1cqi) {
+  .display {
+    // The lower bound gives way when large text would not fit the screen.
+    font-size: clamp(min(0.875rem, 9cqi), 6.6cqi, 1.5rem);
+  }
+}
+
+.play {
+  min-width: min(7rem, 14vw);
+  border: 3px solid var(--coral);
+  border-radius: 0.625rem;
+  background: var(--coral);
+  color: var(--coral-ink);
+  font-size: min(1.125rem, 3vw);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.play.playing {
+  background: transparent;
+  color: var(--ink);
+}
+
+@media (max-width: 47.99em) {
+  // `--inset` is the padding of the machine, set in App.module.scss.
+  .transport {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    // Stretches to the edges of the machine, so that nothing shows beside the row.
+    margin: 0 calc(-1 * var(--inset));
+    padding: max(0.5rem, env(safe-area-inset-top)) var(--inset) 0.5rem;
+    background: var(--body);
+  }
+
+  .play {
+    min-width: min(5.5rem, 28vw);
+    font-size: min(1rem, 5vw);
+  }
+}

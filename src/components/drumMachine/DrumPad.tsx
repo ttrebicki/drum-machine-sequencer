@@ -12,14 +12,15 @@ export const DrumPad = ({ sound: { name, key, sample } }: DrumPadProps) => {
   const dispatch = useAppDispatch();
 
   return (
-    <div
+    <button
+      type="button"
       id={"drum-pad-" + name}
-      className={"col-4 drum-pad " + styles.drum_pad}
+      className={"drum-pad " + styles.pad}
       onClick={() => dispatch(hit(name))}
     >
-      <div className={styles.drum_pad_label}>{name}</div>
-      <div className={styles.drum_pad_key}>{key}</div>
+      <span className={styles.name}>{name}</span>
+      <span className={styles.key}>{key}</span>
       <audio className="clip" id={name} src={sample}></audio>
-    </div>
+    </button>
   );
 };

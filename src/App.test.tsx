@@ -90,6 +90,15 @@ test.each([
   expectHit();
 });
 
+test("a pad is a button that plays its sound", () => {
+  const pad = screen.getByRole("button", { name: /^kick\s*Z$/ });
+
+  expect(pad.tagName).toBe("BUTTON");
+  expect(pad).toHaveAttribute("type", "button");
+  fireEvent.click(pad);
+  expect(takePlayed()).toEqual(["kick"]);
+});
+
 test("a retriggered sample is paused and rewound before it plays again", () => {
   const audio = document.getElementById("kick") as HTMLAudioElement;
   const calls: string[] = [];

@@ -1,8 +1,11 @@
 import React, { useEffect } from "react";
 import { DrumMachine } from "./components/drumMachine/DrumMachine";
+import { Sequencer } from "./components/sequencer/Sequencer";
+import { Transport } from "./components/transport/Transport";
 import { SOUNDS } from "./sounds";
 import { hit } from "./state/drumMachine/drumMachineSlice";
 import { useAppDispatch } from "./state/store";
+import styles from "./App.module.scss";
 
 const App = () => {
   const dispatch = useAppDispatch();
@@ -20,8 +23,13 @@ const App = () => {
   }, [dispatch]);
 
   return (
-    <div className="App">
-      <DrumMachine />
+    <div className={styles.page}>
+      <main className={styles.machine}>
+        <h1 className={styles.title}>Drum Machine + Sequencer</h1>
+        <Transport />
+        <DrumMachine />
+        <Sequencer />
+      </main>
     </div>
   );
 };
