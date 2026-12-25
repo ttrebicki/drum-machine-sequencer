@@ -22,16 +22,18 @@ export const stopSequencer = () => {
   }
 };
 
-export const playAllSteps = (measure: readonly Step[], bpm: number) => {
+// Reads the pattern again at every step, so edits made during playback are heard at once.
+export const playAllSteps = (getMeasure: () => readonly Step[], bpm: number) => {
   // Stop any existing sequencer session first
   stopSequencer();
 
-  // Taken once: edits to the pattern are heard after the next start.
-  const steps = measure.map((step) => SEQUENCER_SOUNDS.filter((sound) => step[sound]));
   const tempo = (1000 * 60) / bpm / 4;
 
   const playStepByStep = (index = 0) => {
-    steps[index].forEach((sound) => {
+    const measure = getMeasure();
+    const sounds = SEQUENCER_SOUNDS.filter((sound) => measure[index][sound]);
+
+    sounds.forEach((sound) => {
       const elemStep = document.getElementById("step-" + index);
       if (elemStep) {
         playPad(sound);
@@ -39,7 +41,7 @@ export const playAllSteps = (measure: readonly Step[], bpm: number) => {
       }
     });
 
-    const nextIndex = (index + 1) % steps.length;
+    const nextIndex = (index + 1) % measure.length;
     globalSequencerTimer = setTimeout(() => {
       playStepByStep(nextIndex);
     }, tempo);

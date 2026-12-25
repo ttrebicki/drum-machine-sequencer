@@ -37,11 +37,11 @@ const { playbackSet } = sequencerSlice.actions;
 export const { toggleHit } = sequencerSlice.actions;
 
 export const togglePlayback = (): AppThunk => (dispatch, getState) => {
-  const { isPlaying, measure } = getState().sequencer;
+  const { isPlaying } = getState().sequencer;
   if (isPlaying) {
     stopSequencer();
   } else {
-    playAllSteps(measure, BPM);
+    playAllSteps(() => getState().sequencer.measure, BPM);
   }
   dispatch(playbackSet(!isPlaying));
 };

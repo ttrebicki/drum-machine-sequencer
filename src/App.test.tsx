@@ -158,12 +158,14 @@ test("steps follow each other every 100 ms and wrap around", () => {
   expect(takePlayed()).toEqual(["kick"]);
 });
 
-test("the pattern is fixed at start and stop ends playback", () => {
+test("edits during playback are heard at once and stop ends playback", () => {
   fireEvent.click(cell("kick", 1));
+  fireEvent.click(cell("ride", 3));
   press("PLAY");
   fireEvent.click(cell("crash", 2));
-  advance(100);
-  expect(takePlayed()).toEqual(["kick"]);
+  fireEvent.click(cell("ride", 3));
+  advance(200);
+  expect(takePlayed()).toEqual(["kick", "crash"]);
 
   press("STOP");
   advance(5000);
