@@ -1,4 +1,3 @@
-import React from "react";
 import type { Sound } from "../../sounds";
 import { hit } from "../../state/drumMachine/drumMachineSlice";
 import { useAppDispatch } from "../../state/store";

@@ -1,4 +1,3 @@
-import React from "react";
 import { SOUNDS } from "../../sounds";
 import { DrumPad } from "./DrumPad";
 import styles from "./drumMachine.module.scss";

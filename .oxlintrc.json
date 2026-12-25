@@ -1,0 +1,8 @@
+{
+  "plugins": ["react", "typescript", "jsx-a11y"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    // The audio elements hold drum samples, so there is nothing to caption.
+    "jsx-a11y/media-has-caption": "off"
+  }
+}

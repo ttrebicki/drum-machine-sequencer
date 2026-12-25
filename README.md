@@ -21,7 +21,7 @@ Each sample is an HTML `<audio>` element. Playing a sound rewinds the element to
 
 ## Stack
 
-React 18, TypeScript, Redux Toolkit, Sass (CSS modules), Create React App, with the Rubik and Pixelify Sans fonts self-hosted. Deployed to GitHub Pages with the `gh-pages` package.
+React 18, TypeScript, Redux Toolkit, Sass (CSS modules), Vite, with the Rubik and Pixelify Sans fonts self-hosted. Deployed to GitHub Pages with the `gh-pages` package.
 
 ## Branches
 
@@ -31,8 +31,8 @@ React 18, TypeScript, Redux Toolkit, Sass (CSS modules), Create React App, with 
 ## Run locally
 
 ```bash
-yarn install
-yarn start
+npm install
+npm start
 ```
 
-Then open http://localhost:3000. Run `yarn test` to run the tests. To publish a new version of the live demo, run `npm run deploy`.
+Then open http://localhost:5173/drum-machine-sequencer/. Run `npm test` to run the tests and `npm run lint` to run the linter. To publish a new version of the live demo, run `npm run deploy`.

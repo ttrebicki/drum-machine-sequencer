@@ -1,4 +1,3 @@
-import React from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { Provider } from "react-redux";
 import App from "./App";
@@ -7,20 +6,20 @@ import { stopSequencer } from "./state/sequencer/Sequencer.functions";
 import { setupStore } from "./state/store";
 
 let played: string[];
-let playedSources: (string | null)[];
+let playedSources: (string | undefined)[];
 
 beforeEach(() => {
-  jest.useFakeTimers();
+  vi.useFakeTimers();
   played = [];
   playedSources = [];
-  jest.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
-  jest
-    .spyOn(window.HTMLMediaElement.prototype, "play")
-    .mockImplementation(function (this: HTMLMediaElement) {
-      played.push(this.id);
-      playedSources.push(this.getAttribute("src"));
-      return Promise.resolve();
-    });
+  vi.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+  vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function (
+    this: HTMLMediaElement,
+  ) {
+    played.push(this.id);
+    playedSources.push(this.src.split("/").pop());
+    return Promise.resolve();
+  });
   render(
     <Provider store={setupStore()}>
       <App />
@@ -30,10 +29,10 @@ beforeEach(() => {
 
 afterEach(() => {
   stopSequencer();
-  jest.useRealTimers();
+  vi.useRealTimers();
 });
 
-const advance = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
+const advance = (ms: number) => act(() => void vi.advanceTimersByTime(ms));
 const takePlayed = () => played.splice(0);
 const display = () => document.getElementById("display");
 const cell = (sound: SoundName, step: number) =>
@@ -102,15 +101,15 @@ test("a pad is a button that plays its sound", () => {
 test("a retriggered sample is paused and rewound before it plays again", () => {
   const audio = document.getElementById("kick") as HTMLAudioElement;
   const calls: string[] = [];
-  jest.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(() => {
+  vi.spyOn(window.HTMLMediaElement.prototype, "pause").mockImplementation(() => {
     calls.push("pause");
   });
-  jest
-    .spyOn(window.HTMLMediaElement.prototype, "play")
-    .mockImplementation(function (this: HTMLMediaElement) {
-      calls.push("play at " + this.currentTime);
-      return Promise.resolve();
-    });
+  vi.spyOn(window.HTMLMediaElement.prototype, "play").mockImplementation(function (
+    this: HTMLMediaElement,
+  ) {
+    calls.push("play at " + this.currentTime);
+    return Promise.resolve();
+  });
   audio.currentTime = 5;
 
   fireEvent.keyDown(window, { key: "z" });
@@ -189,8 +188,8 @@ test("repeated toggles leave a single loop", () => {
 
 describe("play() errors", () => {
   const hitWithRejection = async (error: DOMException) => {
-    const log = jest.spyOn(console, "error").mockImplementation(() => {});
-    jest.spyOn(window.HTMLMediaElement.prototype, "play").mockRejectedValue(error);
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.spyOn(window.HTMLMediaElement.prototype, "play").mockRejectedValue(error);
     fireEvent.keyDown(window, { key: "z" });
     await act(async () => {});
     return log;

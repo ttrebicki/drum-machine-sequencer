@@ -1,4 +1,3 @@
-import React from "react";
 import cn from "classnames";
 import { selectCurrentKey } from "../../state/drumMachine/drumMachineSlice";
 import { isPlayingSelector, togglePlayback } from "../../state/sequencer/SequencerSlice";

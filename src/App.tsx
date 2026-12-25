@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { DrumMachine } from "./components/drumMachine/DrumMachine";
 import { Sequencer } from "./components/sequencer/Sequencer";
 import { Transport } from "./components/transport/Transport";

@@ -1,5 +1,3 @@
-import React from "react";
-
 // The "Adb" icon from Material Icons, copyright Google, Apache License 2.0.
 export const RobotIcon = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">

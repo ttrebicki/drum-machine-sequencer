@@ -20,7 +20,10 @@
   border-bottom-width: 5px;
   border-radius: 0.875rem;
   // Not the colors: the name would be unreadable halfway through a hit.
-  transition: transform 0.1s, translate 0.1s, border-bottom-width 0.1s;
+  transition:
+    transform 0.1s,
+    translate 0.1s,
+    border-bottom-width 0.1s;
   container-type: inline-size;
 
   &:active {
