@@ -1,20 +1,26 @@
 import React from "react";
-import { useDispatch, useSelector } from "react-redux";
 
 import cn from "classnames";
 
-import { togglePlayback, sequenceSelector, isPlayingSelector, toggleHit } from "../../state/sequencer/SequencerSlice";
-import { ISequencerStep } from "../../state/types";
+import {
+  togglePlayback,
+  sequenceSelector,
+  isPlayingSelector,
+  toggleHit,
+  Step,
+} from "../../state/sequencer/SequencerSlice";
+import { SEQUENCER_SOUNDS, SoundName } from "../../sounds";
+import { useAppDispatch, useAppSelector } from "../../state/store";
 import styles from "./Sequencer.module.scss";
 import { Button, IconButton } from "@mui/material";
 import AdbIcon from "@mui/icons-material/Adb";
 
 export const Sequencer = () => {
-  const sequenceFromState = useSelector(sequenceSelector);
-  const isPlaying = useSelector(isPlayingSelector);
+  const sequenceFromState = useAppSelector(sequenceSelector);
+  const isPlaying = useAppSelector(isPlayingSelector);
 
-  const dispatch = useDispatch();
-  const toggleSound = (sound: string, step: number) => {
+  const dispatch = useAppDispatch();
+  const toggleSound = (sound: SoundName, step: number) => {
     dispatch(toggleHit({ sound, step }));
   };
 
@@ -22,9 +28,9 @@ export const Sequencer = () => {
     dispatch(togglePlayback());
   };
 
-  const renderSteps = (sequence: ISequencerStep[]) => {
+  const renderSteps = (sequence: Step[]) => {
     const allSteps = sequence.map((currentElement, index) => {
-      const sounds = Object.keys(currentElement).map((keyName) => {
+      const sounds = SEQUENCER_SOUNDS.map((keyName) => {
         let step = index;
         return (
           <IconButton
@@ -60,9 +66,7 @@ export const Sequencer = () => {
           {isPlaying ? "STOP" : "PLAY"}
         </Button>
       </div>
-      <div className={styles.steps}>
-        {renderSteps(sequenceFromState)}
-      </div>
+      <div className={styles.steps}>{renderSteps(sequenceFromState)}</div>
     </div>
   );
 };

@@ -1,65 +1,52 @@
-import { createSlice } from "@reduxjs/toolkit";
-import { IState, ISequencerState } from "../types";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import type { SoundName } from "../../sounds";
+import type { AppThunk, RootState } from "../store";
 import { playAllSteps, stopSequencer } from "./Sequencer.functions";
 
-const measure = () => {
-  const measure = [];
-  let i;
-  for (i = 0; i < 16; i++) {
-    measure.push({
-      kick: false,
-      hihat: false,
-      hihat_o: false,
-      snare_1: false,
-      snare_2: false,
-      tom_1: false,
-      tom_2: false,
-      ride: false,
-      crash: false,
-      footstep: false,
-      snowball: false,
-      bottlepick: false,
-    });
-  }
+// A sound missing from a step is off.
+export type Step = Partial<Record<SoundName, boolean>>;
 
-  return measure;
+interface SequencerState {
+  measure: Step[];
+  isPlaying: boolean;
+}
+
+const STEP_COUNT = 16;
+const BPM = 150;
+
+const initialState: SequencerState = {
+  measure: Array.from({ length: STEP_COUNT }, (): Step => ({})),
+  isPlaying: false,
 };
 
 export const sequencerSlice = createSlice({
   name: "sequencer",
-  initialState: {
-    measure: measure(),
-    isPlaying: false,
-  },
+  initialState,
   reducers: {
-    togglePlayback: (state: ISequencerState) => {
-      if (state.isPlaying) {
-        stopSequencer();
-        state.isPlaying = false;
-      } else {
-        playAllSteps(state, 150);
-        state.isPlaying = true;
-      }
+    playbackSet: (state, action: PayloadAction<boolean>) => {
+      state.isPlaying = action.payload;
     },
-
-    stopSequence: (state: ISequencerState) => {
-      stopSequencer();
-      state.isPlaying = false;
-    },
-
-    toggleHit: (state: ISequencerState, action) => {
-      // na kliknięcie obecny stan zmieniamy na odwrotny
-      let step = action.payload.step;
-      let sound = action.payload.sound;
-
+    toggleHit: (state, action: PayloadAction<{ step: number; sound: SoundName }>) => {
+      const { step, sound } = action.payload;
       state.measure[step][sound] = !state.measure[step][sound];
     },
   },
 });
 
-export const { togglePlayback, stopSequence, toggleHit } = sequencerSlice.actions;
+const { playbackSet } = sequencerSlice.actions;
+export const { toggleHit } = sequencerSlice.actions;
 
-export const sequenceSelector = (state: IState) => state.sequencer.measure;
-export const isPlayingSelector = (state: IState) => state.sequencer.isPlaying;
+export const togglePlayback = (): AppThunk => (dispatch, getState) => {
+  const { isPlaying, measure } = getState().sequencer;
+  if (isPlaying) {
+    stopSequencer();
+  } else {
+    playAllSteps(measure, BPM);
+  }
+  dispatch(playbackSet(!isPlaying));
+};
+
+export const sequenceSelector = (state: RootState) => state.sequencer.measure;
+export const isPlayingSelector = (state: RootState) => state.sequencer.isPlaying;
 
 export default sequencerSlice.reducer;
