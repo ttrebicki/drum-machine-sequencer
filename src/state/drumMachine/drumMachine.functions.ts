@@ -1,9 +1,15 @@
 import type { SoundName } from "../../sounds";
 
+const reportPlayError = (error: unknown) => {
+  // Retriggering a sample that is still loading aborts the earlier play().
+  if (error instanceof DOMException && error.name === "AbortError") return;
+  console.error(error);
+};
+
 const playSound = (elemAudio: HTMLAudioElement) => {
   elemAudio.pause();
   elemAudio.currentTime = 0;
-  elemAudio.play();
+  elemAudio.play().catch(reportPlayError);
 };
 
 const rotatePad = (elemPad: HTMLElement) => {
