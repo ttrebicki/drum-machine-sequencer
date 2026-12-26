@@ -1,4 +1,4 @@
-import { AnyAction, configureStore, ThunkAction } from "@reduxjs/toolkit";
+import { UnknownAction, configureStore, ThunkAction } from "@reduxjs/toolkit";
 import { TypedUseSelectorHook, useDispatch, useSelector } from "react-redux";
 
 import drumsReducer from "./drumMachine/drumMachineSlice";
@@ -15,7 +15,7 @@ export const setupStore = () =>
 type AppStore = ReturnType<typeof setupStore>;
 export type RootState = ReturnType<AppStore["getState"]>;
 export type AppDispatch = AppStore["dispatch"];
-export type AppThunk = ThunkAction<void, RootState, unknown, AnyAction>;
+export type AppThunk = ThunkAction<void, RootState, unknown, UnknownAction>;
 
 export const useAppDispatch: () => AppDispatch = useDispatch;
 export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;

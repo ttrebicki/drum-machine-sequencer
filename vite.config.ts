@@ -5,6 +5,8 @@ export default defineConfig({
   // The path of the GitHub Pages site.
   base: "/drum-machine-sequencer/",
   plugins: [react()],
+  // Keeps the shortest sample a file like the others, not a data URI.
+  build: { assetsInlineLimit: 0 },
   test: {
     environment: "jsdom",
     globals: true,

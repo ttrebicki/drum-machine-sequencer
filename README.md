@@ -21,7 +21,7 @@ Each sample is an HTML `<audio>` element. Playing a sound rewinds the element to
 
 ## Stack
 
-React 18, TypeScript, Redux Toolkit, Sass (CSS modules), Vite, with the Rubik and Pixelify Sans fonts self-hosted. Deployed to GitHub Pages with the `gh-pages` package.
+React 19, TypeScript, Redux Toolkit, Sass (CSS modules), Vite, with the Rubik and Pixelify Sans fonts self-hosted. Deployed to GitHub Pages with the `gh-pages` package.
 
 ## Branches
 
