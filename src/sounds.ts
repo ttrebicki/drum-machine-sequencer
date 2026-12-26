@@ -7,8 +7,7 @@ import ride from "./files/drumHits/ride.wav";
 import snare1 from "./files/drumHits/snare_1.wav";
 import snare2 from "./files/drumHits/snare_2.wav";
 import snowball from "./files/drumHits/snowball.wav";
-// The hihat pad plays test.wav; hihat.wav is a different, unused sound.
-import hihat from "./files/drumHits/test.wav";
+import hihat from "./files/drumHits/hihat.wav";
 import tom1 from "./files/drumHits/tom_1.wav";
 import tom2 from "./files/drumHits/tom_2.wav";
 

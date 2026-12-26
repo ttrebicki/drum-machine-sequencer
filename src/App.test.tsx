@@ -63,7 +63,7 @@ test.each([
   ["Q", "hihat_o", "hihat_o.wav"],
   ["W", "crash", "crash.wav"],
   ["E", "ride", "ride.wav"],
-  ["A", "hihat", "test.wav"],
+  ["A", "hihat", "hihat.wav"],
   ["S", "tom_1", "tom_1.wav"],
   ["D", "tom_2", "tom_2.wav"],
   ["Z", "kick", "kick.wav"],
